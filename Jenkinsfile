@@ -52,6 +52,9 @@ pipeline {
                 commandline: 'Allure 2.46.1',
                 results: [[path: 'allure-results']]
             ])
+            archiveArtifacts artifacts: 'allure-results/**',
+                 allowEmptyArchive: true,
+                 fingerprint: true
         }
     }
 }
