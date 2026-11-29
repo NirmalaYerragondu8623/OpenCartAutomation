@@ -40,6 +40,14 @@ pipeline {
 
     post {
         always {
+            bat 'if not exist allure-results mkdir allure-results'
+            bat 'echo Project=OpenCart Automation> allure-results\\environment.properties'
+            bat 'echo Framework=Playwright with Python and Pytest>> allure-results\\environment.properties'
+            bat 'echo Test Runner=Jenkins>> allure-results\\environment.properties'
+            bat 'echo Python=3.14.5>> allure-results\\environment.properties'
+            bat 'echo Pytest=9.2.0>> allure-results\\environment.properties'
+            bat 'echo Browser=Chromium>> allure-results\\environment.properties'
+            bat 'echo Operating System=Windows 11>> allure-results\\environment.properties'
             allure([
                 commandline: 'Allure 2.46.1',
                 results: [[path: 'allure-results']]
