@@ -11,6 +11,10 @@ import pytest
 import re
 from utilities.database import Database
 
+pytestmark = pytest.mark.regression
+
+
+@pytest.mark.smoke
 def test_registration_page_loads(open_cart_page):
     page=open_cart_page
 
@@ -24,6 +28,7 @@ def test_registration_page_loads(open_cart_page):
     #print(register.get_page_heading())
     assert register.get_page_heading()=="Register Account"
 
+@pytest.mark.smoke
 def test_register_with_mandatory_fields(open_cart_page):
     page=open_cart_page
     page.goto(REGISTER_URL)
@@ -169,6 +174,7 @@ def test_registration_page_navigation_methods(open_cart_page):
     login.click_right_register_link()
     expect(register.page_heading).to_be_visible()
 
+@pytest.mark.sanity
 def test_registration_with_existing_email(open_cart_page):
     page=open_cart_page
     page.goto(REGISTER_URL)
@@ -191,6 +197,7 @@ def test_registration_with_existing_email(open_cart_page):
 
     expect(register.email_existing_warning).to_have_text("Warning: E-Mail Address is already registered!")  
 
+@pytest.mark.sanity
 @pytest.mark.parametrize("email",INVALID_EMAIL_DATA)
 def test_register_with_invalid_email(open_cart_page,email):
     page=open_cart_page

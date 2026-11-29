@@ -2,6 +2,20 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'TEST_SUITE',
+            choices: [ 'regression','smoke', 'sanity'],
+            description: 'Select the test suite to execute'
+        )
+
+        choice(
+            name: 'WORKERS',
+            choices: ['1', '2', '4'],
+            description: 'Select the number of parallel workers'
+        )
+    }
+
     stages {
         stage('Check Jenkins Environment') {
             steps {
@@ -33,7 +47,9 @@ pipeline {
 
         stage('Run Automation Tests') {
             steps {
-                bat 'venv\\Scripts\\python.exe -m pytest -v --alluredir=allure-results'
+                bat 'if exist allure-results rmdir /s /q allure-results'
+
+                bat "venv\\Scripts\\python.exe -m pytest -v -m ${params.TEST_SUITE} -n ${params.WORKERS} --alluredir=allure-results"
             }
         }
     }
@@ -48,13 +64,17 @@ pipeline {
             bat 'echo Pytest=9.2.0>> allure-results\\environment.properties'
             bat 'echo Browser=Chromium>> allure-results\\environment.properties'
             bat 'echo Operating System=Windows 11>> allure-results\\environment.properties'
+            bat "echo Test Suite=${params.TEST_SUITE}>> allure-results\\environment.properties"
+            bat "echo Parallel Workers=${params.WORKERS}>> allure-results\\environment.properties"
+
             allure([
                 commandline: 'Allure 2.46.1',
                 results: [[path: 'allure-results']]
             ])
+
             archiveArtifacts artifacts: 'allure-results/**',
-                 allowEmptyArchive: true,
-                 fingerprint: true
+                allowEmptyArchive: true,
+                fingerprint: true
         }
     }
 }
