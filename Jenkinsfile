@@ -24,5 +24,11 @@ pipeline {
                 bat 'venv\\Scripts\\python.exe -m pip install -r requirements.txt'
             }
         }
+
+        stage('Install Playwright Browser') {
+            steps {
+                bat 'venv\\Scripts\\python.exe -m playwright install chromium'
+            }
+        }
     }
 }
