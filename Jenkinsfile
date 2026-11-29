@@ -37,4 +37,13 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            allure([
+                commandline: 'Allure 2.46.1',
+                results: [[path: 'allure-results']]
+            ])
+        }
+    }
 }
