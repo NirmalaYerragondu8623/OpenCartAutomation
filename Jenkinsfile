@@ -30,5 +30,11 @@ pipeline {
                 bat 'venv\\Scripts\\python.exe -m playwright install chromium'
             }
         }
+
+        stage('Run Automation Tests') {
+            steps {
+                bat 'venv\\Scripts\\python.exe -m pytest -v --alluredir=allure-results'
+            }
+        }
     }
 }
